@@ -67,8 +67,7 @@ function Header({ page, onNav, product, onSelect, search, onSearch, onOpenQuiz }
         <button onClick={onOpenQuiz} data-quiz-entry
           className="group ml-auto flex shrink-0 items-center gap-1.5 rounded-full border border-white/75 bg-white/60 px-2.5 py-1.5 font-ui text-[11px] text-[#3A453D] shadow-[0_8px_18px_-14px_rgba(13,27,22,0.7)] transition-all hover:bg-white/90 active:scale-[0.98] sm:px-3">
           <Icons.quiz size={13} className="text-[#173D33]" />
-          <span className="hidden sm:inline">偏好测试</span>
-          <span className="sm:hidden">测试</span>
+          <span>偏好测试</span>
         </button>
       </div>
     </header>
