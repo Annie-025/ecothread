@@ -34,7 +34,8 @@ const Icons = {
   trend: (p) => <Icon {...p} d={<><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></>} />,
   copy: (p) => <Icon {...p} d={<><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></>} />,
   users: (p) => <Icon {...p} d={<><circle cx="9" cy="8" r="3.2" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16.5 5.2a3 3 0 0 1 0 5.6" /><path d="M18 20a6 6 0 0 0-2-4.5" /></>} />,
-  grid: (p) => <Icon {...p} d={<><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>} />
+  grid: (p) => <Icon {...p} d={<><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>} />,
+  quiz: (p) => <Icon {...p} d={<><rect x="5" y="3.5" width="14" height="17" rx="2.5" /><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" /></>} />
 };
 
 /* ---------- 数值与算法 ---------- */

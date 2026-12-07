@@ -12,6 +12,7 @@ function App() {
   const [search, setSearch] = useState('');
   const [excerpt, setExcerpt] = useState(null);
   const [reported, setReported] = useState([]);
+  const [quizOpen, setQuizOpen] = useState(false);
 
   const product = PRODUCTS.find((p) => p.id === skuId);
   const profile = PREFERENCE_PROFILES[profileId];
@@ -37,6 +38,10 @@ function App() {
 
   const switchSku = useCallback((id) => { setSkuId(id); setDrawerOpen(false); }, []);
   const handleReport = useCallback(() => setReported((prev) => (prev.includes(skuId) ? prev : [...prev, skuId])), [skuId]);
+  const applyQuiz = useCallback((id) => {
+    if (PREFERENCE_PROFILES[id]) setProfileId(id);
+    setQuizOpen(false);
+  }, []);
 
   return (
     <div className="min-h-[100dvh] text-[#1B2A24]">
@@ -55,7 +60,7 @@ function App() {
       `}</style>
 
       <Header page={page} onNav={nav} product={product} onSelect={enter}
-        profile={profile} onProfile={setProfileId} search={search} onSearch={setSearch} />
+        search={search} onSearch={setSearch} onOpenQuiz={() => setQuizOpen(true)} />
 
       {page === 'home' ? (
         <Home onEnter={enter} profile={profile} />
@@ -92,6 +97,7 @@ function App() {
         reported={reported.includes(product.id)} />
 
       <ExcerptModal ev={excerpt} onClose={() => setExcerpt(null)} />
+      <QuizModal open={quizOpen} onClose={() => setQuizOpen(false)} onApply={applyQuiz} />
     </div>
   );
 }

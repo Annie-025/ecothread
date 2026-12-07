@@ -3,13 +3,12 @@
    ============================================================ */
 
 /* ---------- 共用：顶栏 ---------- */
-function Header({ page, onNav, product, onSelect, profile, onProfile, search, onSearch }) {
-  const [openProfile, setOpenProfile] = useState(false);
+function Header({ page, onNav, product, onSelect, search, onSearch, onOpenQuiz }) {
   const [openSearch, setOpenSearch] = useState(false);
   const wrapRef = useRef(null);
 
   useEffect(() => {
-    const h = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) { setOpenProfile(false); setOpenSearch(false); } };
+    const h = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpenSearch(false); };
     document.addEventListener('mousedown', h);
     return () => document.removeEventListener('mousedown', h);
   }, []);
@@ -40,7 +39,7 @@ function Header({ page, onNav, product, onSelect, profile, onProfile, search, on
 
         {page === 'browse' && (
           <div className="relative ml-2 hidden max-w-[300px] flex-1 md:block" ref={wrapRef}>
-            <div className="flex items-center gap-2 rounded-full border border-[#DFE2D7] bg-white/70 px-3 py-1.5 transition-colors focus-within:border-[#9CB2A5] focus-within:bg-white">
+            <div className="flex items-center gap-2 rounded-full border border-[#DFE2D7]/80 bg-white/65 px-3 py-1.5 transition-colors focus-within:border-[#9CB2A5] focus-within:bg-white/90">
               <Icons.search size={13} className="shrink-0 text-[#98A099]" />
               <input value={search} onChange={(e) => { onSearch(e.target.value); setOpenSearch(true); }} onFocus={() => setOpenSearch(true)}
                 placeholder="搜索品牌或 SKU" aria-label="搜索商品"
@@ -65,36 +64,12 @@ function Header({ page, onNav, product, onSelect, profile, onProfile, search, on
           </div>
         )}
 
-        <div className="relative ml-auto shrink-0">
-          <button onClick={() => setOpenProfile((v) => !v)} aria-expanded={openProfile}
-            className="flex items-center gap-1.5 rounded-full border border-[#DFE2D7] bg-white/70 py-1 pl-1 pr-2.5 transition-colors hover:border-[#9CB2A5]">
-            <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-[#173D33] font-ui text-[9.5px] font-semibold text-[#F7F7F3]">{profile.code}</span>
-            <span className="hidden font-ui text-[11px] text-[#3A453D] sm:block">{profile.short}</span>
-            <Icons.down size={11} className="text-[#98A099]" />
-          </button>
-
-          {openProfile && (
-            <div className="absolute right-0 top-[calc(100%+9px)] z-50 w-[290px] overflow-hidden rounded-2xl border border-white/70 bg-white/88 shadow-[0_24px_54px_-24px_rgba(13,27,22,0.38)] backdrop-blur-2xl">
-              <div className="border-b border-[#EFF0E9] px-3.5 py-2.5">
-                <div className="font-ui text-[10.5px] font-semibold text-[#1B2A24]">决策偏好画像</div>
-                <div className="mt-[2px] font-ui text-[9.5px] text-[#98A099]">K-means 四类人群 · n=300</div>
-              </div>
-              {Object.values(PREFERENCE_PROFILES).map((p) => (
-                <button key={p.id} data-profile={p.id} onClick={() => { onProfile(p.id); setOpenProfile(false); }}
-                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-white/70 ${profile.id === p.id ? 'bg-[#F0F3EC]' : ''}`}>
-                  <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full font-ui text-[8.5px] font-semibold ${profile.id === p.id ? 'bg-[#173D33] text-white' : 'bg-[#EDEFE7] text-[#6B736A]'}`}>{p.code}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-ui text-[11px] font-medium text-[#1B2A24]">{p.name}</span>
-                      <span className="shrink-0 font-ui text-[9px] tabular-nums text-[#A8B0A8]">{p.share}</span>
-                    </span>
-                    <span className="mt-[2px] block font-ui text-[9.5px] leading-relaxed text-[#8A938B]">{p.desc}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <button onClick={onOpenQuiz} data-quiz-entry
+          className="group ml-auto flex shrink-0 items-center gap-1.5 rounded-full border border-white/75 bg-white/60 px-2.5 py-1.5 font-ui text-[11px] text-[#3A453D] shadow-[0_8px_18px_-14px_rgba(13,27,22,0.7)] transition-all hover:bg-white/90 active:scale-[0.98] sm:px-3">
+          <Icons.quiz size={13} className="text-[#173D33]" />
+          <span className="hidden sm:inline">偏好测试</span>
+          <span className="sm:hidden">测试</span>
+        </button>
       </div>
     </header>
   );
@@ -114,6 +89,13 @@ function Home({ onEnter, profile }) {
     { k: '核查越费劲，越不愿深究', v: '先给结论，页码留在一跳之内' },
     { k: '分不清承诺与认证', v: '每条宣称标注适用范围' },
     { k: '争议真假难辨', v: '时间线与处置状态一并公开' }
+  ];
+
+  const views = [
+    { code: 'C1', label: '证据与口碑优先', v: '先看单品级认证，再看争议与处置状态' },
+    { code: 'C2', label: '证据与溢价并重', v: '先看认证，同时看差价是否在可接受区间' },
+    { code: 'C3', label: '耐穿与售后优先', v: '先看到耐用信息与维修支持' },
+    { code: 'C4', label: '价格差异优先', v: '先看到与普通款的差价' }
   ];
 
   const tiers = [
@@ -158,7 +140,7 @@ function Home({ onEnter, profile }) {
 
             <div className="mt-10 flex items-center gap-2 font-ui text-[10.5px] text-[#98A099]">
               <span className="h-[3px] w-[3px] rounded-full bg-[#C2C9C0]" />
-              <span>当前视角 {profile.code} · {profile.short}</span>
+              <span>当前视角 {profile.code} · {QUIZ_VIEW[profile.code]?.label || profile.short}</span>
             </div>
           </div>
 
@@ -221,6 +203,24 @@ function Home({ onEnter, profile }) {
                   <span className="font-ui text-[12.5px] leading-relaxed text-[#1B2A24]">{f.k}</span>
                   <span className="text-center font-ui text-[11px] text-[#C2C9C0]">→</span>
                   <span className="font-ui text-[11.5px] leading-relaxed text-[#7C857D]">{f.v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-9 border-t border-[#DDE1D5]/80 pt-7 lg:mt-11">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-ui text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7C857D]">四种浏览视角</h3>
+              <span className="font-ui text-[9.5px] text-[#A8B0A8]">只改变信息展示顺序，不评价使用者</span>
+            </div>
+            <div className="mt-3 grid gap-x-8 sm:grid-cols-2">
+              {views.map((v) => (
+                <div key={v.code} className="flex items-start gap-3 border-b border-[#E7E9DF]/70 py-3.5">
+                  <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border border-[#173D33]/35 font-ui text-[8.5px] font-semibold text-[#173D33]">{v.code}</span>
+                  <span className="min-w-0">
+                    <span className="block font-ui text-[11.5px] font-medium text-[#1B2A24]">{v.label}</span>
+                    <span className="mt-[3px] block font-ui text-[10px] leading-relaxed text-[#8A938B]">{v.v}</span>
+                  </span>
                 </div>
               ))}
             </div>

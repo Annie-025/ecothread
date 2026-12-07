@@ -8,7 +8,7 @@ TMP=.build
 mkdir -p "$TMP"
 
 # 1) 拼接源码
-cat data.js ui.jsx home.jsx browse.jsx drawer.jsx app.jsx > "$TMP/bundle.jsx"
+cat data.js ui.jsx quiz.jsx home.jsx browse.jsx drawer.jsx app.jsx > "$TMP/bundle.jsx"
 
 # 2) JSX -> JS
 npx --yes esbuild@0.23.0 "$TMP/bundle.jsx" \
@@ -81,6 +81,8 @@ body::before {
     0 22px 48px -28px rgba(13,27,22,0.30);
 }
 .glass-sm { border-radius: 16px; }
+/* 弹窗需要更高不透明度，保证选项文字对比度 */
+.glass-modal { background: linear-gradient(163deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.80) 100%); }
 /* 主卡片：更强投影 + 顶部品牌色描边，用来建立层级 */
 .glass-hero {
   box-shadow:
