@@ -140,17 +140,17 @@ function DimRow({ code, label, value, weight, onClick, active }) {
   const c = gradeTone(value);
   return (
     <button type="button" onClick={onClick}
-      className={`group grid w-full grid-cols-[1fr_auto] items-center gap-x-3 rounded-lg px-2 py-2 text-left transition-colors ${active ? 'bg-[#F0F3EC]' : 'hover:bg-[#F5F6F1]'}`}>
+      className={`group grid w-full grid-cols-[1fr_auto] items-center gap-x-3 rounded-xl px-2.5 py-2 text-left transition-colors ${active ? 'bg-white/80' : 'hover:bg-white/55'}`}>
       <div className="min-w-0">
         <div className="flex items-baseline gap-2">
           <span className="font-ui text-[12.5px] font-medium text-[#1B2A24]">{label}</span>
-          <span className="font-ui text-[9.5px] text-[#98A099]">{code} {weight}%</span>
+          <span className="font-ui text-[9px] tracking-[0.03em] text-[#A8B0A8]">{code} · 权重 {weight}%</span>
         </div>
-        <div className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[#E6E8E0]">
+        <div className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[#173D33]/10">
           <div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${value}%`, background: c }} />
         </div>
       </div>
-      <span className="font-display text-[15px] tabular-nums" style={{ color: c }}>{value}</span>
+      <span className="font-display text-[17px] leading-none tabular-nums" style={{ color: c }}>{value}</span>
     </button>
   );
 }

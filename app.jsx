@@ -39,7 +39,7 @@ function App() {
   const handleReport = useCallback(() => setReported((prev) => (prev.includes(skuId) ? prev : [...prev, skuId])), [skuId]);
 
   return (
-    <div className="min-h-[100dvh] bg-[#F7F7F3] text-[#1B2A24]">
+    <div className="min-h-[100dvh] text-[#1B2A24]">
       <style>{`
         @keyframes fadeUp { from { opacity:0; transform: translateY(5px);} to { opacity:1; transform:none;} }
         @keyframes fadeIn { from { opacity:0;} to { opacity:1;} }
@@ -60,17 +60,21 @@ function App() {
       {page === 'home' ? (
         <Home onEnter={enter} profile={profile} />
       ) : (
-        <main className="mx-auto max-w-[1320px] px-5 pb-14 pt-6 lg:px-8">
-          <div className="grid items-start gap-x-10 gap-y-6 lg:grid-cols-12">
+        <main className="mx-auto max-w-[1320px] px-5 pb-14 pt-5 lg:px-8">
+          <div className="mb-4 flex items-center gap-1 font-ui text-[10px] text-[#98A099]">
+            <span>服饰</span><Icons.right size={8} /><span>{product.benchmark}</span>
+            <Icons.right size={8} /><span className="tabular-nums text-[#5C665E]">{product.id}</span>
+          </div>
+          <div className="grid items-start gap-x-10 gap-y-5 lg:grid-cols-12">
             <ProductGallery product={product} allProducts={PRODUCTS} onSwitch={switchSku} />
-            <div className="space-y-5 lg:col-span-7">
+            <div className="mx-auto w-full min-w-0 max-w-[560px] space-y-5 lg:col-span-7 lg:mx-0 lg:max-w-none">
               <ProductHead product={product} />
               <EsgBoard product={product} profile={profile} onOpenTab={openTab} activeDim={focusDim} />
               <ProductSpec product={product} />
               <EvidencePreview product={product} onOpen={() => openTab('evidence')} />
             </div>          </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E5DB] pt-4">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/55 pt-4">
             <span className="font-ui text-[9.5px] text-[#A8B0A8]">
               数据为公开信息结构的脱敏重构 · 不代表真实品牌评价
             </span>

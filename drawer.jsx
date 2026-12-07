@@ -12,7 +12,7 @@ function EvidenceTab({ product, focusDim, onExcerpt }) {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-[3px] border border-[#DCE5D8] bg-[#F4F8F0] p-3.5">
+      <div className="rounded-2xl border border-[#DCE5D8] bg-[#F4F8F0]/80 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <span className="font-ui text-[11px] font-medium text-[#173D33]">认证适用范围</span>
           <CertTag level={product.certLevel} label={product.certLevelLabel} />
@@ -34,7 +34,7 @@ function EvidenceTab({ product, focusDim, onExcerpt }) {
 
       <div className="space-y-2">
         {list.map((e) => (
-          <article key={e.id} className="rounded-[3px] border border-[#E7E9E0] bg-white p-3.5">
+          <article key={e.id} className="rounded-2xl border border-[#E7E9DF] bg-white/70 p-3.5">
             <div className="flex items-start justify-between gap-2">
               <h4 className="font-ui text-[11.5px] leading-[1.6] text-[#1B2A24]">{e.claim}</h4>
               <CertTag level={e.level} label={e.levelLabel} small />
@@ -57,7 +57,7 @@ function EvidenceTab({ product, focusDim, onExcerpt }) {
           </article>
         ))}
         {list.length === 0 && (
-          <div className="rounded-[3px] border border-dashed border-[#DFE2D7] py-10 text-center font-ui text-[10.5px] text-[#A8B0A8]">
+          <div className="rounded-2xl border border-dashed border-[#D3D9CD]/80 py-10 text-center font-ui text-[10.5px] text-[#A8B0A8]">
             该维度无独立披露
           </div>
         )}
@@ -140,7 +140,7 @@ function SocialTab({ product, onReport, reported }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[3px] border border-[#E7E9E0] bg-white p-3.5">
+      <div className="rounded-2xl border border-[#E7E9DF] bg-white/70 p-3.5">
         <div className="mb-2.5 flex items-baseline justify-between">
           <span className="font-ui text-[11px] font-medium text-[#1B2A24]">情绪分布</span>
           <span className="font-ui text-[9px] text-[#B8BFB7]">小红书 / 抖音</span>
@@ -155,7 +155,7 @@ function SocialTab({ product, onReport, reported }) {
         </div>
 
         {product.disputes.length === 0 ? (
-          <div className="flex items-center gap-2 rounded-[3px] border border-[#DCE5D8] bg-[#F4F8F0] px-3 py-2.5">
+          <div className="flex items-center gap-2 rounded-2xl border border-[#DCE5D8] bg-[#F4F8F0]/80 px-3 py-2.5">
             <Icons.shield size={12} className="shrink-0 text-[#2C7E78]" />
             <span className="font-ui text-[10px] text-[#3A453D]">近 12 个月无环保 / 劳工类公开争议。</span>
           </div>
@@ -165,7 +165,7 @@ function SocialTab({ product, onReport, reported }) {
               const s = st[d.status];
               const Si = s.Ic;
               return (
-                <div key={d.id} className="overflow-hidden rounded-[3px] border border-[#E7E9E0] bg-white">
+                <div key={d.id} className="overflow-hidden rounded-2xl border border-[#E7E9DF] bg-white/70">
                   <div className="p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <h4 className="font-ui text-[11px] leading-[1.55] text-[#1B2A24]">{d.title}</h4>
@@ -175,7 +175,7 @@ function SocialTab({ product, onReport, reported }) {
                     </div>
                     <p className="mt-1.5 font-ui text-[10px] leading-[1.65] text-[#7C857D]">{d.summary}</p>
                   </div>
-                  <ol className="border-t border-[#EFF0E9] bg-[#FAFAF6] px-3.5 py-2.5">
+                  <ol className="border-t border-[#EFF0E9] bg-white/35 px-3.5 py-2.5">
                     {d.timeline.map((t, i) => (
                       <li key={i} className="relative flex gap-2.5 pb-2 last:pb-0">
                         <span className="relative flex w-2.5 shrink-0 justify-center">
@@ -217,7 +217,7 @@ function SocialTab({ product, onReport, reported }) {
             const ss = se[p.sentiment];
             const Ss = ss.Ic;
             return (
-              <article key={i} className="rounded-[3px] border border-[#E7E9E0] bg-white p-3">
+              <article key={i} className="rounded-2xl border border-[#E7E9DF] bg-white/70 p-3">
                 <div className="flex items-center gap-1.5">
                   <span className={`rounded-full px-1.5 py-[1px] font-ui text-[8.5px] font-medium ${p.platform === '小红书' ? 'bg-[#F8EBEC] text-[#9C4440]' : 'bg-[#EDF0F3] text-[#44505A]'}`}>{p.platform}</span>
                   <span className="font-ui text-[8.5px] text-[#A8B0A8]">{p.tag}</span>
@@ -236,7 +236,7 @@ function SocialTab({ product, onReport, reported }) {
         </div>
       </div>
 
-      <div className="rounded-[3px] border border-dashed border-[#D3D9CD] bg-[#FAFAF6] p-3.5">
+      <div className="rounded-2xl border border-dashed border-[#D3D9CD]/80 bg-white/40 p-3.5">
         <div className="flex items-start gap-2.5">
           <Icons.users size={13} className="mt-[1px] shrink-0 text-[#2C7E78]" />
           <div className="min-w-0 flex-1">
@@ -279,7 +279,7 @@ function CompareTab({ product, allProducts, onSwitchSku }) {
 
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-[3px] border border-[#E7E9E0] bg-white">
+      <div className="overflow-hidden rounded-2xl border border-[#E7E9DF] bg-white/70">
         <div className="flex items-baseline justify-between border-b border-[#EFF0E9] px-3.5 py-2.5">
           <span className="font-ui text-[11px] font-medium text-[#1B2A24]">绿色溢价评估</span>
           <span className="font-ui text-[9px] text-[#B8BFB7]">200 元基准</span>
@@ -347,10 +347,10 @@ function CompareTab({ product, allProducts, onSwitchSku }) {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-[3px] border border-[#E7E9E0] bg-white">
+        <div className="overflow-hidden rounded-2xl border border-[#E7E9DF] bg-white/70">
           <table className="w-full min-w-[400px] border-collapse">
             <thead>
-              <tr className="border-b border-[#EFF0E9] bg-[#FAFAF6]">
+              <tr className="border-b border-[#EDEFE7] bg-white/45">
                 {['商品', '价格', '价差', '耐穿', 'ESG', '认证'].map((h, i) => (
                   <th key={h} className={`px-2 py-2 font-ui text-[8.5px] font-medium uppercase tracking-[0.08em] text-[#A8B0A8] ${i === 0 ? 'text-left' : i === 5 ? 'text-left' : 'text-right'}`}>{h}</th>
                 ))}
@@ -441,9 +441,9 @@ function Drawer({ open, tab, onTab, product, allProducts, focusDim, onClose, onE
       <div onClick={onClose} aria-hidden="true"
         className={`fixed inset-0 z-40 bg-[#0D1B16]/22 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} />
       <aside aria-hidden={!open}
-        className={`fixed right-0 top-0 z-50 flex h-[100dvh] w-full flex-col border-l border-[#E3E5DB] bg-[#F7F7F3] shadow-[-28px_0_64px_-34px_rgba(13,27,22,0.4)] transition-transform duration-[420ms] sm:w-[428px] xl:w-[468px] ${open ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`fixed right-0 top-0 z-50 flex h-[100dvh] w-full flex-col border-l border-white/60 bg-[#F7F7F3]/94 shadow-[-30px_0_70px_-32px_rgba(13,27,22,0.45)] backdrop-blur-2xl transition-transform duration-[420ms] sm:w-[428px] xl:w-[468px] ${open ? 'translate-x-0' : 'translate-x-full'}`}
         style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#E3E5DB] bg-white px-4 pb-2.5 pt-3.5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E7E9DF]/80 bg-white/45 px-4 pb-2.5 pt-3.5">
           <div className="min-w-0">
             <div className="font-ui text-[11.5px] font-medium text-[#0D1B16]">核查工作台</div>
             <div className="mt-1 truncate font-ui text-[9.5px] text-[#98A099]">{product.brand} · {product.name}</div>
@@ -454,7 +454,7 @@ function Drawer({ open, tab, onTab, product, allProducts, focusDim, onClose, onE
           </button>
         </div>
 
-        <div className="flex border-b border-[#E3E5DB] bg-white px-3">
+        <div className="flex border-b border-[#E7E9DF]/80 bg-white/45 px-3">
           {tabs.map((t) => {
             const active = tab === t.k;
             return (
@@ -473,7 +473,7 @@ function Drawer({ open, tab, onTab, product, allProducts, focusDim, onClose, onE
           {tab === 'compare' && <CompareTab product={product} allProducts={allProducts} onSwitchSku={onSwitchSku} />}
         </div>
 
-        <div className="border-t border-[#E3E5DB] bg-white px-4 py-2 font-ui text-[8.5px] text-[#B8BFB7]">
+        <div className="border-t border-[#E7E9DF]/80 bg-white/45 px-4 py-2 font-ui text-[8.5px] text-[#B8BFB7]">
           演示数据 · 公开信息的脱敏重构
         </div>
       </aside>
@@ -493,9 +493,9 @@ function ExcerptModal({ ev, onClose }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-[#0D1B16]/38 backdrop-blur-[3px]" style={{ animation: 'fadeIn .18s ease-out' }} onClick={onClose} />
-      <div className="relative w-full max-w-[500px] overflow-hidden rounded-t-lg bg-[#F7F7F3] shadow-2xl sm:rounded-[3px]"
+      <div className="relative w-full max-w-[500px] overflow-hidden rounded-t-[22px] bg-[#F7F7F3]/96 shadow-[0_40px_80px_-30px_rgba(13,27,22,0.55)] backdrop-blur-2xl sm:rounded-[22px]"
         style={{ animation: 'popIn .3s cubic-bezier(0.16,1,0.3,1)' }}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#E3E5DB] bg-white px-4 py-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E7E9DF]/80 bg-white/55 px-4 py-3">
           <div className="min-w-0">
             <div className="font-ui text-[8.5px] uppercase tracking-[0.14em] text-[#B8BFB7]">原文摘录</div>
             <h3 className="mt-1 font-ui text-[11.5px] leading-snug text-[#1B2A24]">{ev.source}</h3>
@@ -512,11 +512,11 @@ function ExcerptModal({ ev, onClose }) {
             <span className="font-ui text-[9px] tabular-nums text-[#B8BFB7]">{ev.year}</span>
           </div>
 
-          <blockquote className="mt-3 border-l-2 border-[#9CB2A5] bg-white px-3.5 py-3 font-ui text-[11px] leading-[1.9] text-[#3A453D]">
+          <blockquote className="mt-3 border-l-2 border-[#9CB2A5] bg-white/60 px-3.5 py-3 font-ui text-[11px] leading-[1.9] text-[#3A453D]">
             {ev.excerpt}
           </blockquote>
 
-          <dl className="mt-3 grid grid-cols-2 gap-2 bg-white p-3">
+          <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white/55 p-3">
             <div>
               <dt className="font-ui text-[8.5px] uppercase tracking-[0.1em] text-[#B8BFB7]">鉴证机构</dt>
               <dd className={`mt-[2px] font-ui text-[10px] ${ev.verifier.startsWith('无') ? 'text-[#B4622C]' : 'text-[#173D33]'}`}>{ev.verifier}</dd>
@@ -528,7 +528,7 @@ function ExcerptModal({ ev, onClose }) {
           </dl>
         </div>
 
-        <div className="flex gap-2 border-t border-[#E3E5DB] bg-white px-4 py-3">
+        <div className="flex gap-2 border-t border-[#E7E9DF]/80 bg-white/55 px-4 py-3">
           <button className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#DFE2D7] py-2 font-ui text-[10.5px] text-[#3A453D] transition-colors hover:border-[#9CB2A5] hover:text-[#173D33]">
             <Icons.copy size={10} />复制引用
           </button>

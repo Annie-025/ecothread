@@ -18,7 +18,7 @@ function Header({ page, onNav, product, onSelect, profile, onProfile, search, on
   const list = q ? PRODUCTS.filter((p) => p.name.includes(q) || p.brand.includes(q) || p.id.toLowerCase().includes(q.toLowerCase())) : PRODUCTS;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E3E5DB] bg-[#F7F7F3]/88 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 border-b border-white/55 bg-white/58 shadow-[0_1px_0_rgba(255,255,255,0.7),0_10px_30px_-24px_rgba(13,27,22,0.5)] backdrop-blur-2xl backdrop-saturate-150">
       <div className="mx-auto flex h-[62px] max-w-[1320px] items-center gap-5 px-5 lg:px-8">
         <button onClick={() => onNav('home')} className="flex shrink-0 items-center gap-2.5">
           <Logo size={38} />
@@ -47,10 +47,10 @@ function Header({ page, onNav, product, onSelect, profile, onProfile, search, on
                 className="w-full bg-transparent font-ui text-[11.5px] text-[#1B2A24] outline-none placeholder:text-[#A8B0A8]" />
             </div>
             {openSearch && (
-              <div className="absolute left-0 right-0 top-[calc(100%+7px)] z-50 overflow-hidden rounded-xl border border-[#DFE2D7] bg-white shadow-[0_18px_44px_-20px_rgba(13,27,22,0.3)]">
+              <div className="absolute left-0 right-0 top-[calc(100%+7px)] z-50 overflow-hidden rounded-2xl border border-white/70 bg-white/88 shadow-[0_24px_54px_-24px_rgba(13,27,22,0.38)] backdrop-blur-2xl">
                 {list.map((p) => (
                   <button key={p.id} onClick={() => { onSelect(p.id); setOpenSearch(false); onSearch(''); }}
-                    className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[#F5F6F1] ${product?.id === p.id ? 'bg-[#F0F3EC]' : ''}`}>
+                    className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-white/70 ${product?.id === p.id ? 'bg-[#F0F3EC]' : ''}`}>
                     <img src={p.image} alt="" className="h-8 w-8 rounded object-cover" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-ui text-[11.5px] font-medium text-[#1B2A24]">{p.brand} · {p.name}</span>
@@ -74,14 +74,14 @@ function Header({ page, onNav, product, onSelect, profile, onProfile, search, on
           </button>
 
           {openProfile && (
-            <div className="absolute right-0 top-[calc(100%+9px)] z-50 w-[290px] overflow-hidden rounded-xl border border-[#DFE2D7] bg-white shadow-[0_22px_54px_-22px_rgba(13,27,22,0.34)]">
+            <div className="absolute right-0 top-[calc(100%+9px)] z-50 w-[290px] overflow-hidden rounded-2xl border border-white/70 bg-white/88 shadow-[0_24px_54px_-24px_rgba(13,27,22,0.38)] backdrop-blur-2xl">
               <div className="border-b border-[#EFF0E9] px-3.5 py-2.5">
                 <div className="font-ui text-[10.5px] font-semibold text-[#1B2A24]">决策偏好画像</div>
                 <div className="mt-[2px] font-ui text-[9.5px] text-[#98A099]">K-means 四类人群 · n=300</div>
               </div>
               {Object.values(PREFERENCE_PROFILES).map((p) => (
                 <button key={p.id} data-profile={p.id} onClick={() => { onProfile(p.id); setOpenProfile(false); }}
-                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-[#F5F6F1] ${profile.id === p.id ? 'bg-[#F0F3EC]' : ''}`}>
+                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-white/70 ${profile.id === p.id ? 'bg-[#F0F3EC]' : ''}`}>
                   <span className={`mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full font-ui text-[8.5px] font-semibold ${profile.id === p.id ? 'bg-[#173D33] text-white' : 'bg-[#EDEFE7] text-[#6B736A]'}`}>{p.code}</span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
@@ -125,7 +125,7 @@ function Home({ onEnter, profile }) {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto max-w-[1320px] px-5 pb-20 pt-14 lg:px-8 lg:pb-28 lg:pt-24">
+      <section className="mx-auto max-w-[1320px] px-5 pb-12 pt-12 lg:px-8 lg:pb-16 lg:pt-20">
         <div className="grid items-center gap-x-14 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-2.5">
@@ -164,14 +164,14 @@ function Home({ onEnter, profile }) {
 
           {/* 信息源收敛示意 */}
           <div className="lg:col-span-5">
-            <div className="w-full max-w-[400px] rounded-[3px] border border-[#E3E5DB] bg-white/55 p-5 sm:max-w-[520px] lg:max-w-none">
+            <div className="glass w-full max-w-[400px] p-5 sm:max-w-[520px] lg:max-w-none">
               <div className="flex items-baseline justify-between">
                 <span className="font-ui text-[9px] uppercase tracking-[0.16em] text-[#A8B0A8]">一次判断要翻的地方</span>
               </div>
 
               <ul className="mt-3.5 space-y-0">
                 {sources.map((s, i) => (
-                  <li key={s} className="flex items-center gap-2.5 border-b border-[#EFF0E9] py-2.5 last:border-0">
+                  <li key={s} className="flex items-center gap-2.5 border-b border-[#E7E9DF]/70 py-2.5 last:border-0">
                     <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#C9CFC6]" />
                     <span className="font-ui text-[11px] text-[#8A938B]">{s}</span>
                   </li>
@@ -179,12 +179,12 @@ function Home({ onEnter, profile }) {
               </ul>
 
               <div className="my-4 flex items-center gap-2.5">
-                <span className="h-px flex-1 bg-[#E3E5DB]" />
+                <span className="h-px flex-1 bg-[#DDE1D5]/80" />
                 <span className="font-ui text-[9px] tracking-[0.08em] text-[#A8B0A8]">收敛为</span>
-                <span className="h-px flex-1 bg-[#E3E5DB]" />
+                <span className="h-px flex-1 bg-[#DDE1D5]/80" />
               </div>
 
-              <div className="rounded-[2px] bg-[#173D33] p-5">
+              <div className="rounded-2xl bg-[#173D33] p-5 shadow-[0_18px_36px_-24px_rgba(13,27,22,0.9)]">
                 <div className="font-ui text-[9px] uppercase tracking-[0.16em] text-[#9DBBA9]">绿迹输出</div>
                 <div className="mt-2.5 font-display text-[19px] leading-snug text-[#F7F7F3]">
                   一条带证据等级的结论
@@ -199,25 +199,23 @@ function Home({ onEnter, profile }) {
       </section>
 
       {/* 设计依据 */}
-      <section id="basis" className="border-t border-[#E3E5DB]">
-        <div className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-24">
+      <section id="basis" className="mx-auto max-w-[1320px] px-5 pb-5 lg:px-8">
+        <div className="glass p-6 sm:p-9 lg:p-12">
           <div className="flex items-center gap-2.5">
             <span className="h-[1px] w-6 bg-[#173D33]" />
             <span className="font-ui text-[10px] font-medium uppercase tracking-[0.18em] text-[#5C665E]">设计依据</span>
           </div>
 
-          <h2 className="mt-5 max-w-[22ch] font-display text-[clamp(26px,3.2vw,38px)] leading-[1.22] tracking-[-0.01em] text-[#0D1B16]">
+          <h2 className="mt-5 max-w-[22ch] font-display text-[clamp(25px,3.2vw,38px)] leading-[1.22] tracking-[-0.01em] text-[#0D1B16]">
             每个界面位置，都对应一条真实的阻力。
           </h2>
           <p className="mt-4 max-w-[46ch] font-ui text-[12px] leading-[1.85] text-[#7C857D]">
             依据来自项目组完成的深度访谈与问卷研究 —— 阻力不在意愿，而在核查的成本。
           </p>
 
-          <div className="mt-12 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,220px)_1fr]">
-            <div>
-              <h3 className="font-ui text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7C857D]">从阻力到界面</h3>
-            </div>
-            <div className="max-w-[780px] divide-y divide-[#E3E5DB] border-t border-[#D8DCD1]">
+          <div className="mt-9 grid gap-x-12 gap-y-4 lg:mt-11 lg:grid-cols-[minmax(0,200px)_1fr]">
+            <h3 className="font-ui text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7C857D]">从阻力到界面</h3>
+            <div className="max-w-[780px] divide-y divide-[#DDE1D5]/80 border-t border-[#D8DCD1]/80">
               {findings.map((f) => (
                 <div key={f.k} className="grid grid-cols-[minmax(0,1fr)_14px_minmax(0,1.15fr)] items-baseline gap-x-4 py-4 sm:gap-x-6">
                   <span className="font-ui text-[12.5px] leading-relaxed text-[#1B2A24]">{f.k}</span>
@@ -231,11 +229,11 @@ function Home({ onEnter, profile }) {
       </section>
 
       {/* 证据分级 */}
-      <section className="border-t border-[#E3E5DB] bg-[#F2F2EC]">
-        <div className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-20">
-          <div className="grid gap-x-14 gap-y-10 lg:grid-cols-12 lg:items-center">
+      <section className="mx-auto max-w-[1320px] px-5 pb-5 lg:px-8">
+        <div className="glass p-6 sm:p-9 lg:p-12">
+          <div className="grid gap-x-14 gap-y-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-[clamp(24px,2.8vw,32px)] leading-[1.25] tracking-[-0.01em] text-[#0D1B16]">
+              <h2 className="font-display text-[clamp(23px,2.8vw,32px)] leading-[1.25] tracking-[-0.01em] text-[#0D1B16]">
                 先分清承诺与证据。
               </h2>
               <p className="mt-3 max-w-[36ch] font-ui text-[11.5px] leading-[1.85] text-[#7C857D]">
@@ -244,7 +242,7 @@ function Home({ onEnter, profile }) {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="divide-y divide-[#E3E5DB] border-y border-[#D8DCD1]">
+              <div className="divide-y divide-[#DDE1D5]/80 border-y border-[#D8DCD1]/80">
                 {tiers.map((t) => (
                   <div key={t.level} className="flex items-center gap-4 py-3.5">
                     <CertTag level={t.level} label={t.label} />
@@ -258,18 +256,22 @@ function Home({ onEnter, profile }) {
       </section>
 
       {/* 收尾 */}
-      <section className="border-t border-[#E3E5DB] bg-[#173D33]">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-6 px-5 py-12 lg:px-8">
-          <div>
-            <p className="font-display text-[clamp(20px,2.4vw,28px)] leading-snug text-[#F7F7F3]">
-              证据先于结论。
-            </p>
-            <p className="mt-2 font-ui text-[11px] text-[#A8C0B0]">演示数据为公开信息结构的脱敏重构。</p>
+      <section className="mx-auto max-w-[1320px] px-5 pb-16 lg:px-8 lg:pb-20">
+        <div className="relative overflow-hidden rounded-[22px] bg-[#173D33] shadow-[0_36px_70px_-42px_rgba(13,27,22,0.95)]">
+          <div className="pointer-events-none absolute -right-20 -top-24 h-[300px] w-[300px] rounded-full bg-[#4E8B7B]/40 blur-[70px]" />
+          <div className="pointer-events-none absolute -bottom-28 left-1/4 h-[240px] w-[240px] rounded-full bg-[#9CB07A]/25 blur-[70px]" />
+          <div className="relative flex flex-wrap items-center justify-between gap-6 px-7 py-10 sm:px-10 lg:px-12">
+            <div>
+              <p className="font-display text-[clamp(20px,2.4vw,28px)] leading-snug text-[#F7F7F3]">
+                证据先于结论。
+              </p>
+              <p className="mt-2 font-ui text-[11px] text-[#A8C0B0]">演示数据为公开信息结构的脱敏重构。</p>
+            </div>
+            <button onClick={() => onEnter('SKU_01')}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#F7F7F3] px-5 py-2.5 font-ui text-[12px] font-medium text-[#173D33] transition-transform hover:scale-[1.02] active:scale-[0.99]">
+              开始浏览 <Icons.arrow size={13} className="transition-transform group-hover:translate-x-0.5" />
+            </button>
           </div>
-          <button onClick={() => onEnter('SKU_01')}
-            className="group inline-flex items-center gap-2 rounded-full bg-[#F7F7F3] px-5 py-2.5 font-ui text-[12px] font-medium text-[#173D33] transition-transform hover:scale-[1.02] active:scale-[0.99]">
-            开始浏览 <Icons.arrow size={13} className="transition-transform group-hover:translate-x-0.5" />
-          </button>
         </div>
       </section>
     </div>
