@@ -2,9 +2,11 @@
 
 服装消费 ESG 决策辅助系统 —— 单页交互原型。
 
+**在线预览：https://annie-025.github.io/ecothread/**
+
 ## 运行
 
-直接用浏览器打开 `index.html`，零后端、零构建。
+直接用浏览器打开 `index.html`，零后端、零构建步骤。
 
 ```bash
 open index.html
@@ -14,17 +16,19 @@ open index.html
 
 | 文件 | 内容 |
 |------|------|
-| `index.html` | 最终产物（React + Tailwind + Babel，CDN 加载） |
+| `index.html` | 最终产物（单文件，CSS 与 JS 已内联，仅 React 走 CDN） |
 | `data.js` | 模拟数据库：4 品牌 / 4 SKU / 竞品 / 舆情 |
 | `ui.jsx` | 设计系统：配色、字体、原子组件、溢价算法 |
 | `home.jsx` | 顶栏 + 首页（品牌主张 / 信息源收敛 / 设计依据 / 证据分级） |
 | `browse.jsx` | 商品详情：图集、ESG 看板、规格、证据速览 |
 | `drawer.jsx` | 核查抽屉：证据溯源 / 舆情漂绿 / 同类对比 + 原文浮窗 |
 | `app.jsx` | 根组件与路由 |
-| `build.sh` | 拼装 `index.html` |
+| `build.sh` | 拼装 `index.html`（构建期预编译 JSX 与 Tailwind） |
+| `tailwind.config.js` | Tailwind 扫描配置 |
 | `assets/` | logo + 4 张 AI 生成商品图 |
 
 改完 `*.jsx` 后执行 `bash build.sh` 重新生成 `index.html`。
+构建依赖 `npx esbuild` 与 `npx tailwindcss`，首次运行会自动下载；产物不依赖构建环境。
 
 ## 视觉系统
 
